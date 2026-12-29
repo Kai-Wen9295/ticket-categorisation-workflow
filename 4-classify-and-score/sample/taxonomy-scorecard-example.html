@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sub-category categorisation scorecard</title><style>
+:root{--bg:#eef4f2;--blue:#2a7f74;--link:#1f5a52;--ink:#22302d;--muted:#4d5f5a;--green:#a3d39c;--peach:#ffc487;--line:#d9e5e1} *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Segoe UI',Arial,sans-serif} main{max-width:1160px;margin:auto;padding:clamp(14px,3vw,36px)} header{padding:14px 0 22px} h1,h2,h3,p{margin:0 0 .65em} h1{color:var(--link);font-size:clamp(28px,5vw,54px);line-height:1.08} h2{color:var(--link);font-size:1.45rem} h3{font-size:1.05rem} small,.meta,.note{color:var(--muted)} .eyebrow{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--link)} .meta{display:flex;gap:8px 22px;flex-wrap:wrap} .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(14px,2.7vw,26px);margin-bottom:16px} .overall{display:flex;align-items:center;gap:20px;border-top:4px solid var(--blue)} .score-circle{display:grid;place-items:center;flex:none;width:clamp(72px,15vw,110px);aspect-ratio:1;border:8px solid var(--blue);border-radius:50%;font-size:clamp(20px,4vw,32px);font-weight:750;text-align:center} .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-bottom:16px} .metric{background:white;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;text-decoration:none;display:flex;flex-direction:column;align-items:flex-start;gap:3px;font:inherit;cursor:pointer} .metric strong{font-size:2rem;line-height:1.15} .metric small{color:var(--link);text-decoration:underline} a,button,select,summary{touch-action:manipulation} :focus-visible{outline:3px solid var(--link);outline-offset:3px} .metric:hover,.bar:hover,.reset:hover{background:#f3f8f6;border-color:var(--blue)} .tools{display:flex;align-items:end;flex-wrap:wrap;gap:10px;margin-bottom:12px} label{display:grid;gap:3px;font-size:.9rem;font-weight:600} select,.reset{font:inherit;color:var(--ink);background:white;border:1px solid #869b96;border-radius:8px;padding:7px 10px} .reset,summary{cursor:pointer} .chart{display:grid;gap:7px;margin:12px 0} .bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) auto;align-items:center;gap:10px;padding:8px;background:white;border:1px solid var(--line);border-radius:8px;text-align:left;color:var(--ink);font:inherit;cursor:pointer;width:100%;overflow-wrap:anywhere} .track{background:#ecf2f0;border-radius:6px;display:block;height:15px;overflow:hidden} .fill{display:block;background:var(--green);height:100%} .fill.out{background:var(--peach)} .fill.neutral{background:#87c5e5} .bar small{grid-column:1/-1} .table-wrap{overflow-x:auto} table{width:100%;border-collapse:collapse;text-align:left} th,td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top} th{background:#e0efec;color:#1c3f3a} tr.picked td{background:#e0f2ee;box-shadow:inset 0 -2px var(--blue)} details{border-top:1px solid var(--line);padding:10px 0} summary{color:var(--link);font-weight:650} details[open] summary{margin-bottom:8px} section{scroll-margin-top:12px} .score-badge{background:#e0efec;color:#1c3f3a;padding:3px 6px;border-radius:6px;font-weight:700} .good{color:#216438}.warning{color:#854700}.bad{color:#a12828} .demo{background:#fff0db;color:#704200;border-radius:8px;padding:8px 11px;display:inline-block;margin-bottom:10px} [hidden]{display:none!important} @media(max-width:520px){.bar{grid-template-columns:minmax(0,1fr) auto}.track{grid-column:1/-1;grid-row:2}} @media print{body{background:white}.tools,.metric small{display:none} .card{break-inside:avoid}}
+
+.report-header{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(10px,3vw,30px);align-items:start}.report-heading{min-width:0;overflow-wrap:anywhere}.brand-logo{display:block;width:clamp(82px,16vw,172px);height:auto;border-radius:8px}.report-header>.demo{grid-column:1/-1;justify-self:start}.score-circle{display:flex;flex-direction:column;justify-content:center;align-items:center;line-height:1.05}.score-out-of{font-size:.68rem;font-weight:600;color:var(--muted);margin-top:3px}
+
+.logo-tile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:7px 10px;box-shadow:0 1px 3px #22302d10}.logo-tile .brand-logo{width:clamp(62px,9vw,98px);border-radius:0}.metric-static{cursor:default}.metric-static:hover{background:white;border-color:var(--line)}.bar[aria-pressed=true]{border-color:var(--link);background:#e0f2ee;box-shadow:inset 3px 0 var(--blue)}.category-detail{margin-top:16px;padding:16px;background:#f3f8f6;border:1px solid var(--line);border-radius:12px}.category-detail-head{display:flex;justify-content:space-between;align-items:start;gap:10px;overflow-wrap:anywhere}.category-detail dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,105px),1fr));gap:12px;margin:10px 0 14px}.category-detail dt{color:var(--muted);font-size:.85rem}.category-detail dd{margin:0;font-weight:650;overflow-wrap:anywhere}.category-detail p{margin-bottom:0;overflow-wrap:anywhere}
+
+.chart-entry{display:grid;gap:0}.chart-entry .category-detail{margin:0;border-top:0;border-radius:0 0 10px 10px}.chart-entry .bar[aria-expanded=true]{border-color:var(--link);background:#e0f2ee;box-shadow:inset 3px 0 var(--blue);border-radius:8px 8px 0 0}.chart-entry .bar::after{content:'+';grid-column:3;grid-row:2;justify-self:end;color:var(--link);font-weight:700;line-height:1}.chart-entry .bar[aria-expanded=true]::after{content:'−'}@media(max-width:520px){.chart-entry .bar::after{grid-column:2;grid-row:3}.chart-entry .bar small{grid-column:1;grid-row:3}}
+</style></head>
+<body><main>
+<header class="report-header"><!-- DEMO_BANNER --><div class="report-heading"><p class="eyebrow">Synthetic example: Pay and Benefits Questions</p><h1>Sub-category categorisation scorecard</h1><div class="meta"><span>Assessment date: 29 December 2026</span><span>Tickets reviewed: 40</span><span>Subcategories assessed: 6</span></div></div></header>
+<section class="card overall" aria-labelledby="overall"><!-- Supply OVERALL_SCORE on the 1-to-10 scale, without a denominator (e.g. 8.0). -->
+<div class="score-circle"><span id="overall-score-value">7.3</span><span class="score-out-of">out of 10</span></div><div><h2 id="overall">Overall Taxonomy Score</h2><p>This score reflects subcategory focus, coverage, balance and classification clarity.</p></div></section>
+<div class="metrics">
+<div class="metric metric-static">Classification Rate<strong>90%</strong></div>
+<a class="metric" href="#ambiguity">Unknown Rate<strong>10%</strong><small>View ambiguous tickets</small></a>
+<a class="metric" href="#category-review" data-filter="above">Subcategories Above 25%<strong>1</strong><small>View matching subcategories</small></a>
+<a class="metric" href="#category-review" data-filter="below">Subcategories Below 2%<strong>1</strong><small>View matching subcategories</small></a>
+</div>
+<section class="card" aria-labelledby="criteria"><h2 id="criteria">Scorecard Criteria</h2><div class="table-wrap"><table><thead><tr><th scope="col">Criterion</th><th scope="col">Objective</th><th scope="col">Score</th><th scope="col">Observation</th></tr></thead><tbody>
+<tr><td>Focus</td><td>No subcategory exceeds 25%</td><td>6</td><td>Salary &amp; Payslip holds 30% of tickets, above the 25% limit.</td></tr>
+<tr><td>Coverage</td><td>Other below 10%</td><td>10</td><td>No tickets were placed in Other.</td></tr>
+<tr><td>Balance</td><td>No subcategory below 2%</td><td>6</td><td>Pension received no tickets.</td></tr>
+<tr><td>Classification Clarity</td><td>I don't know below 5%</td><td>7</td><td>10% of tickets are I don&#x27;t know, above the 5% limit.</td></tr>
+</tbody></table></div></section>
+<section class="card" id="category-review" aria-labelledby="category-title"><h2 id="category-title" tabindex="-1">Subcategory Review</h2>
+<div id="category-controls" hidden><div class="tools"><label>Filter subcategories<select id="category-filter"><option value="all">All subcategories</option><option value="above">Above 25%</option><option value="below">Below 2%</option><option value="range">Within 2% to 25%</option></select></label><label>Sort by<select id="category-sort"><option value="original">Original order</option><option value="share">Share, highest first</option><option value="tickets">Tickets, highest first</option></select></label><button class="reset" id="show-all" type="button">Show all</button></div>
+<h3>Ticket share by subcategory</h3><p class="note">Bars use a 0% to 100% scale. Green: within 2% to 25%. Peach: outside that range. If shown, Other and I don't know use blue because they have separate criteria. Select a bar to expand its details directly below it. Select it again to collapse them.</p><p id="category-status" class="note" role="status"></p><div class="chart" id="category-chart"></div></div>
+<div id="detail-home"><div id="category-detail" class="category-detail" role="region" aria-labelledby="detail-title" hidden>
+<div class="category-detail-head"><h3 id="detail-title" tabindex="-1"></h3><button class="reset" type="button" id="close-detail">Close details</button></div>
+<dl><div><dt>Tickets</dt><dd id="detail-tickets"></dd></div><div><dt>Share</dt><dd id="detail-share"></dd></div><div><dt>Score</dt><dd id="detail-score"></dd></div><div><dt>Status</dt><dd id="detail-status"></dd></div></dl>
+<h3>Recommendation</h3><p id="detail-recommendation"></p></div></div>
+<div class="table-wrap" id="category-source"><table id="category-table"><thead><tr><th scope="col">Subcategory</th><th scope="col">Tickets</th><th scope="col">Share %</th><th scope="col">Score</th><th scope="col">Status</th><th scope="col">Recommendation</th></tr></thead><tbody>
+<tr><td>Salary &amp; Payslip</td><td>Pay and Benefits Questions</td><td>12</td><td>30%</td><td>4</td><td>Too broad, frequent ambiguity</td><td>Subcategory is too broad and should be split into more specific subcategories, for example payslip explanation and payment errors.</td></tr>
+<tr><td>Allowances</td><td>Pay and Benefits Questions</td><td>8</td><td>20%</td><td>6</td><td>Close to upper limit, frequent ambiguity</td><td>Sharpen the boundary with Salary &amp; Payslip for allowance lines shown on the payslip.</td></tr>
+<tr><td>Employer Statements</td><td>Pay and Benefits Questions</td><td>6</td><td>15%</td><td>10</td><td>Healthy</td><td>Keep this subcategory as it is.</td></tr>
+<tr><td>Bonus &amp; Rewards</td><td>Pay and Benefits Questions</td><td>5</td><td>12.5%</td><td>10</td><td>Healthy</td><td>Keep this subcategory as it is.</td></tr>
+<tr><td>Benefit Schemes</td><td>Pay and Benefits Questions</td><td>5</td><td>12.5%</td><td>10</td><td>Healthy</td><td>Keep this subcategory as it is.</td></tr>
+<tr><td>I don&#x27;t know</td><td>Not applicable</td><td>4</td><td>10%</td><td>Not scored</td><td>Above 5% limit</td><td>Improve subcategory boundaries and definitions.</td></tr>
+<tr><td>Pension</td><td>Pay and Benefits Questions</td><td>0</td><td>0%</td><td>6</td><td>Unused</td><td>Review whether this subcategory is still required, otherwise remove this subcategory.</td></tr>
+<tr><td>Other</td><td>Not applicable</td><td>0</td><td>0%</td><td>Not scored</td><td>Below 10% limit</td><td>No action needed.</td></tr>
+</tbody></table></div></section>
+<section class="card" id="ambiguity"><h2>Ambiguous Ticket Analysis</h2><details id="ambiguity-details" open><summary>Analysis details</summary><p>Two of the four unclassified tickets mention a payslip line about something else: one about an allowance, one about a bonus. The payslip is where employees see the problem, not what the problem is.</p><p>One ticket asks for a position code change, which no subcategory covers.</p><p>One ticket only refers to an earlier question and gives no topic.</p></details></section>
+<section class="card"><h2>Recommendations</h2><h3>Must Improve</h3><ul><li>Split Salary &amp; Payslip (30% of tickets) into more specific subcategories.</li><li>Bring I don&#x27;t know (10%) below 5% by improving subcategory boundaries and definitions.</li></ul><details><summary>Should Improve</summary><ul><li>Add a rule for payslip questions about an allowance or bonus: classify by the payment type, not by where the employee saw it.</li></ul></details><details><summary>Consider</summary><ul><li>Review whether Pension is still required, as it received no tickets.</li><li>Collect more examples of position administration requests before adding a subcategory for them.</li></ul></details></section>
+</main><script>
+(() => {
+  const overallScore = document.getElementById('overall-score-value');
+  const suppliedScore = overallScore.textContent.trim();
+  if (/^\d+(?:[.,]\d+)?$/.test(suppliedScore)) {
+    const value = Number(suppliedScore.replace(',', '.'));
+    if (value >= 1 && value <= 10) overallScore.textContent = value.toFixed(1);
+  }
+
+  const byId = id => document.getElementById(id);
+  const body = byId('category-table').tBodies[0];
+  const filter = byId('category-filter'), sort = byId('category-sort');
+  const chart = byId('category-chart'), status = byId('category-status');
+  const getShare = text => {
+    const value = text.trim().replace(/\s*%$/, '').trim();
+    if (!/^\d+(?:[.,]\d+)?$/.test(value)) return null;
+    const n = Number(value.replace(',', '.'));
+    return n >= 0 && n <= 100 ? n : null;
+  };
+  const getTickets = text => {
+    const value = text.trim().replace(/[\s,.'’]/g, '');
+    return /^\d+$/.test(value) ? Number(value) : null;
+  };
+  const items = Array.from(body.rows).filter(row => row.cells.length >= 7).map(row => {
+    const cell = i => row.cells[i].textContent.trim();
+    const name = cell(0), genericInquiry = cell(1), share = getShare(cell(3));
+    const special = /^(other|i don['’]t know)$/i.test(name);
+    const band = special || share === null ? 'neutral' : share > 25 ? 'above' : share < 2 ? 'below' : 'range';
+    return {row,name,genericInquiry,share,tickets:getTickets(cell(2)),band};
+  });
+  const labels = {above:'Above 25%', below:'Below 2%', range:'Within range', neutral:'Separate criterion'};
+  const detail = byId('category-detail');
+  const detailTitle = byId('detail-title');
+  let picked = null, activeBar = null;
+  function clearSelection(restoreFocus = false){
+    const oldBar = activeBar;
+    if (oldBar) oldBar.setAttribute('aria-expanded','false');
+    picked = null;
+    activeBar = null;
+    detail.hidden = true;
+    byId('detail-home').append(detail);
+    if (restoreFocus && oldBar) oldBar.focus();
+  }
+  function showDetail(item, bar){
+    if (picked === item){clearSelection();return;}
+    clearSelection();
+    picked = item;
+    activeBar = bar;
+    bar.setAttribute('aria-expanded','true');
+    bar.after(detail);
+    detailTitle.textContent = item.name;
+    ['tickets','share','score','status','recommendation'].forEach((key,i) => {
+      const text = item.row.cells[i+2].innerText || item.row.cells[i+2].textContent;
+      byId('detail-'+key).textContent = text.trim() || 'Not provided';
+    });
+    detail.hidden = false;
+  }
+  byId('close-detail').addEventListener('click',() => clearSelection(true));
+  function draw(){
+    clearSelection();
+    const key = sort.value;
+    const ordered = items.slice();
+    if (key === 'share' || key === 'tickets') ordered.sort((a,b) => (b[key] ?? -1) - (a[key] ?? -1));
+    chart.replaceChildren();
+    let shown = 0, charted = 0;
+    for (const item of ordered){
+      const visible = filter.value === 'all' || filter.value === item.band;
+      if (!visible) continue;
+      shown++;
+      if (item.share !== null) charted++;
+      const button = document.createElement('button');
+      button.type = 'button'; button.className = 'bar';
+      const name = document.createElement('strong'); name.textContent = `${item.name} · Generic Inquiry: ${item.genericInquiry}`;
+      const track = document.createElement('span'); track.className = 'track'; track.setAttribute('aria-hidden','true');
+      const fill = document.createElement('span'); fill.className = 'fill ' + (item.band === 'neutral' ? 'neutral' : item.band === 'range' ? '' : 'out');
+      fill.style.width = (item.share ?? 0) + '%'; track.append(fill);
+      const share = document.createElement('span'); share.textContent = item.share === null ? 'Share unavailable' : item.share + '%';
+      const badge = document.createElement('small'); badge.textContent = item.share === null ? 'Not plotted' : labels[item.band];
+      button.append(name,track,share,badge);
+      button.setAttribute('aria-label', `${item.name}, Generic Inquiry: ${item.genericInquiry}, ${share.textContent}, ${item.share === null ? 'Share unavailable' : labels[item.band]}. Show or hide subcategory details.`);
+      button.setAttribute('aria-controls','category-detail');
+      button.setAttribute('aria-expanded','false');
+      const entry = document.createElement('div');
+      entry.className = 'chart-entry';
+      button.addEventListener('click', () => showDetail(item,button));
+      entry.append(button); chart.append(entry);
+    }
+    status.textContent = shown === 0 ? 'No subcategories match this filter.' : `Showing ${shown} of ${items.length} subcategories.` + (charted < shown ? ' Rows without a readable share are available as subcategory details.' : '');
+  }
+  if (items.length){
+    byId('category-controls').hidden = false;
+    filter.addEventListener('change',draw); sort.addEventListener('change',draw);
+    byId('show-all').addEventListener('click',() => {filter.value='all';draw();});
+    document.querySelectorAll('a[data-filter]').forEach(link => link.addEventListener('click', () => {filter.value=link.dataset.filter;draw();byId('category-title').focus({preventScroll:true});}));
+    draw();
+    byId('category-source').hidden = true;
+  }
+  document.querySelector('a[href="#ambiguity"]').addEventListener('click',() => {byId('ambiguity-details').open=true;});
+})();
+</script></body></html>

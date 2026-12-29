@@ -1,0 +1,8 @@
+# Never commit real ticket data
+data/
+final_anonymized_data.csv
+last_row.json
+
+.ipynb_checkpoints/
+__pycache__/
+.venv/

@@ -1,0 +1,6 @@
+fastexcel
+jupyter
+openpyxl
+polars
+requests
+tqdm
