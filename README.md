@@ -8,10 +8,10 @@ Each step is its own project, with its own README and sample files.
 
 | # | Project | What it does | Input | Output |
 |---|---|---|---|---|
-| 1 | [Data anonymisation](1-data-anonymisation) | Redacts personal data with a local LLM | Raw ticket export | Anonymised tickets |
-| 2 | [Design categories](2-design-categories) | People choose the subcategories in a workshop | Excel template | Subcategories with descriptions |
-| 3 | [Define categories](3-define-categories) | An AI skill drafts definitions and assignment rules, and a person signs off each one | Output of 2 | Approved taxonomy |
-| 4 | [Classify and score](4-classify-and-score) | An AI skill classifies the tickets and builds a scorecard | Outputs of 1 and 3 | Classified tickets and HTML scorecard |
+| 1 | [Data anonymisation](1-data-anonymisation) | Anonymise personal data with a local LLM | Raw ticket export | Anonymised tickets |
+| 2 | [Design categories](2-design-categories) | People choose the subcategories related to a HR inquiry in a workshop | Excel template | Subcategories with descriptions |
+| 3 | [Define categories](3-define-categories) | An AI skill drafts definitions and assignment rules, and a person signs off each one | Output of step 2 | Approved taxonomy |
+| 4 | [Classify and score](4-classify-and-score) | An AI skill classifies the tickets and builds a scorecard | Outputs of step 1 and 3 | Classified tickets and HTML scorecard |
 
 ```mermaid
 flowchart LR
