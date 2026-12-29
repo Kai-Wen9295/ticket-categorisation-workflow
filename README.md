@@ -46,6 +46,8 @@ To try the interactive version, download [taxonomy-scorecard-example.html](4-cla
 
 All data in this repository is synthetic. Names, ticket numbers and tickets are invented, and no company data is included.
 
+Please use the tickets data you want to use for input.
+
 ## Tools
 
 Python (Polars, openpyxl), Jupyter, Ollama with Gemma 2, AI skills written in Markdown, HTML and JavaScript.
