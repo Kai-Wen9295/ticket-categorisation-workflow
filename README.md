@@ -4,7 +4,7 @@ HR service tickets often land in one broad category, such as "Pay and Benefits Q
 
 ## Projects
 
-Each step is its own project, with its own README and sample files.
+Each step is its own project, with its own README, skills and sample files.
 
 | # | Project | What it does | Input | Output |
 |---|---|---|---|---|
